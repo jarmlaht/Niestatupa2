@@ -1,13 +1,6 @@
-/* --- Link styles: always at end for override --- */
-a, .site-nav a {
-  color: #2563eb !important;
-  text-decoration: underline !important;
-  cursor: pointer !important;
-  transition: color 0.15s;
-}
-a:hover, a:focus, .site-nav a:hover, .site-nav a:focus {
-  color: #1d4ed8 !important;
-  text-decoration: underline !important;
+h2.header-title {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
 }
 /* Location page horizontal layout */
 .location-flex {
@@ -68,6 +61,9 @@ h1,
   font-weight: 700;
   font-size: 2rem;
   margin-bottom: 0.5em;
+  color: var(--foreground);
+  text-decoration: none;
+  transition: color 0.15s;
 }
 
 h2 {
@@ -84,6 +80,12 @@ h3 {
   font-size: 1.2rem;
   margin-top: 1em;
   margin-bottom: 0.4em;
+}
+
+.titletext {
+  color: var(--foreground);
+  text-decoration: none;
+  transition: color 0.15s;
 }
 
 @import "tailwindcss";
@@ -124,7 +126,7 @@ body {
 }
 
 .site-header {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.02));
+  /* background now set via Tailwind in layout.tsx */
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -153,17 +155,18 @@ body {
 }
 
 .site-nav {
-  background: transparent;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0;
 }
 
 .site-nav ul {
   list-style: none;
   display: flex;
-  gap: 20px;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 12px 20px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 0;
 }
 
 .site-nav a {
@@ -172,18 +175,29 @@ body {
   padding: 6px 8px;
 }
 
-.site-main {
-  flex: 1 0 auto;
-  max-width: 1100px;
-  margin: 24px auto;
-  padding: 0 20px 40px;
-  line-height: 1.6;
+.site-nav li {
+  flex: 1 1 0;
+  text-align: center;
+  padding: 0;
 }
 
-.site-footer {
-  border-top: 1px solid rgba(0, 0, 0, 0.04);
-  padding: 18px 20px;
-  background: transparent;
+.site-nav a {
+  color: var(--foreground) !important;
+  text-decoration: none !important;
+  font-weight: bold !important;
+  cursor: pointer;
+  background: none;
+  box-shadow: none;
+  display: block;
+  padding: 16px 0;
+  font-size: 1.05rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.site-nav a:hover,
+.site-nav a:focus {
+  color: #1d4ed8 !important;
+  background: #e5e7eb;
 }
 
 .site-footer-inner {
