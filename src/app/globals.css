@@ -1,3 +1,91 @@
+/* --- Link styles: always at end for override --- */
+a, .site-nav a {
+  color: #2563eb !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+  transition: color 0.15s;
+}
+a:hover, a:focus, .site-nav a:hover, .site-nav a:focus {
+  color: #1d4ed8 !important;
+  text-decoration: underline !important;
+}
+/* Location page horizontal layout */
+.location-flex {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  margin-top: 16px;
+  flex-wrap: nowrap;
+  min-width: 700px;
+  border: 1px dashed #ccc;
+}
+
+.location-map {
+  flex: 0 0 auto;
+  display: inline-block;
+}
+
+.location-distances {
+  flex: 1 1 240px;
+  min-width: 220px;
+  max-width: 320px;
+  display: inline-block;
+}
+
+.location-distances b {
+  font-size: 1.1rem;
+  margin-bottom: 0.5em;
+  display: block;
+}
+
+.location-distances ul {
+  margin-top: 0.5em;
+  padding-left: 1.2em;
+}
+
+@media (max-width: 900px) {
+  .location-flex {
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    border: none;
+  }
+
+  .location-distances {
+    max-width: 100%;
+    display: block;
+  }
+
+  .location-map {
+    display: block;
+  }
+}
+
+/* Heading styles */
+h1,
+.site-title {
+  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 0.5em;
+}
+
+h2 {
+  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+h3 {
+  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-top: 1em;
+  margin-bottom: 0.4em;
+}
+
 @import "tailwindcss";
 
 :root {
@@ -22,5 +110,101 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, Arial, Helvetica, sans-serif);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Layout styles */
+.site-root {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.site-header {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.02));
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.site-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+
+.site-title {
+  font-size: 1.25rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.hero {
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.site-nav {
+  background: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--foreground);
+  padding: 6px 8px;
+}
+
+.site-main {
+  flex: 1 0 auto;
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 20px 40px;
+  line-height: 1.6;
+}
+
+.site-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 18px 20px;
+  background: transparent;
+}
+
+.site-footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--foreground);
+}
+
+@media (max-width: 640px) {
+  .site-title {
+    font-size: 1rem;
+  }
+
+  .site-nav ul {
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .site-main {
+    margin: 16px auto;
+    padding: 0 16px 32px;
+  }
 }
